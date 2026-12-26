@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Aero Hosts registers remote machines and shows which of them still check in.">
+    <title>Aero Hosts</title>
+    <link rel="icon" href="/favicon.png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="topbar">
+        <img src="/favicon.png" alt="Aero" width="32" height="32">
+        <div class="summary" aria-live="polite"><span id="host-count">0 hosts</span><span id="online-count">0 online</span><span id="server-time">Checking</span></div>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <h1 id="page-title">Hosts</h1>
+          <p>The machines registered with this hub. A running machine is warm: every heartbeat it sends rises from its source as a puff of warm air, and the wind carries it right as it ages. A steady beat draws a plume. A quiet machine's plume lifts off and drifts away.</p>
+        </section>
+        <section class="add" aria-labelledby="add-title">
+          <h2 id="add-title">Add a host</h2>
+          <form id="add-form" class="add-form" autocomplete="off">
+            <label for="host-name">Name</label>
+            <input id="host-name" name="name" required maxlength="64" pattern="[a-zA-Z0-9][a-zA-Z0-9_\-]{0,63}" placeholder="web-1" spellcheck="false">
+            <button type="submit" class="action">Add host</button>
+          </form>
+          <div id="join" class="join" hidden>
+            <p id="join-title"></p>
+            <pre id="join-command"></pre>
+            <p class="meta">The token works once and is shown only now. The agent keeps the key it receives in exchange.</p>
+          </div>
+        </section>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="hosts" class="hosts"></div>
+        <section class="events" aria-labelledby="events-title">
+          <h2 id="events-title">Events</h2>
+          <pre id="events" aria-label="Recent host events"></pre>
+        </section>
+      </main>
+      <footer><span id="source">127.0.0.1 only</span><span id="agents-at">Agents connect to the hub's agent listener.</span></footer>
+    </div>
+  </body>
+</html>

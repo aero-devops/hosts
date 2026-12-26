@@ -1,0 +1,25 @@
+{
+  "name": "aero-hosts",
+  "version": "0.1.0",
+  "description": "Register remote machines with a hub, and see which of them still check in",
+  "type": "module",
+  "private": true,
+  "exports": "./src/index.js",
+  "bin": {
+    "aero-hosts": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js hub",
+    "demo": "node examples/demo.mjs",
+    "test": "node --test",
+    "check": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aero-devops/hosts.git"
+  },
+  "license": "MIT"
+}
